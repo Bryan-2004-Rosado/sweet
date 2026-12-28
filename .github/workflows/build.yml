@@ -49,15 +49,16 @@ jobs:
         run: |
           mkdir -p ~/fox_12.1/device/xiaomi/sweet
           cp -r device_tree/* ~/fox_12.1/device/xiaomi/sweet/
+          cat ~/fox_12.1/device/xiaomi/sweet/vendorsetup.sh
 
       - name: Compilar OrangeFox
         run: |
           cd ~/fox_12.1
-          source build/envsetup.sh
           export ALLOW_MISSING_DEPENDENCIES=true
           export FOX_BUILD_DEVICE=sweet
           export LC_ALL="C"
-          lunch twrp_sweet-eng
+          source build/envsetup.sh || true
+          lunch fox_sweet-eng || lunch twrp_sweet-eng || lunch twrp_sweet-userdebug
           mka adbd recoveryimage
 
       - name: Subir archivos compilados
